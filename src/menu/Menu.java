@@ -13,10 +13,14 @@ public class Menu {
         String[] info = {"","","",""};
         while(info[0].trim().isBlank()) {
             System.out.print(Texts.CREATE_ACCOUNT.pickText("/",0));
-            info[0] = scan.nextLine();}
+            info[0] = scan.nextLine();
+            for (var d : database) {if (d.getUsername().equals(info[0])) {
+                System.out.println(Texts.ERRORS.pickText("/",0)); info[0] = "";}}}
         while(!info[1].matches("\\S+@\\S+\\.\\S+")) {
             System.out.print(Texts.CREATE_ACCOUNT.pickText("/",1));
-            info[1] = scan.nextLine();}
+            info[1] = scan.nextLine();
+            for (var d : database) {if (d.getEmail().equals(info[1])) {
+                System.out.println(Texts.ERRORS.pickText("/",1)); info[1] = "";}}}
         while(!info[2].matches("\\S+")&& info[2].length() < 9) {
             System.out.print(Texts.CREATE_ACCOUNT.pickText("/",2));
             info[2] = scan.nextLine();}
@@ -28,10 +32,10 @@ public class Menu {
             switch (ageGroup) {
                 case ADULT -> { if (age >= 18) {
                         database.add(new AdultAccount(info[0], info[1], info[2], info[3])); verified = true;}
-                    else {info[3] = ""; System.out.println(Texts.ERRORS.pickText("/",0));}}
+                    else {info[3] = ""; System.out.println(Texts.ERRORS.pickText("/",2));}}
                 case MINOR -> { if (age < 18) {
                         database.add(new MinorAccount(info[0], info[1], info[2], info[3])); verified = true;}
-                    else {info[3] = ""; System.out.println(Texts.ERRORS.pickText("/",1));}}
+                    else {info[3] = ""; System.out.println(Texts.ERRORS.pickText("/",3));}}
             }
         }
         System.out.print(Texts.CREATE_OR_DISCARD);
@@ -51,9 +55,9 @@ public class Menu {
             while(!info[1].matches("\\S+")&& info[1].length() < 9) {
                 System.out.print(Texts.LOGIN.pickText("//",1));
                 info[1] = scan.nextLine();}
-            for (var account : accounts) { if (account.getEmail().equals(info[0]) &&
-                        account.getPassword().equals(info[1]) && !account.isLoggedIn())
-                {account.login(true); return multiLogin(scan, account);}}
+            for (var a : accounts) { if (a.getEmail().equals(info[0]) &&
+                    a.getPassword().equals(info[1]) && !a.isLoggedIn())
+                {a.login(true); return multiLogin(scan, a);}}
         }return null;
     }
 
@@ -82,9 +86,9 @@ public class Menu {
                 case "2" -> {myAccount = login(scan, database);
                     if (myAccount != null) System.out.println(myAccount.getUsername()+
                             Texts.MENU.pickText("/",2));
-                    else System.out.println(Texts.ERRORS.pickText("/",2));}
+                    else System.out.println(Texts.ERRORS.pickText("/",4));}
                 case "3" -> System.exit(0);
-                default -> System.out.println(Texts.ERRORS.pickText("/",3));}
+                default -> System.out.println(Texts.ERRORS.pickText("/",5));}
             while (myAccount != null) {
                 System.out.print(Texts.LOGIN_MENU);
                 switch (scan.nextLine()) {

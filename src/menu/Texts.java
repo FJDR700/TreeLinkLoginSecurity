@@ -10,7 +10,7 @@ public enum Texts {
     TREE_LINK_DETECTED("\n~~~~~~~~TREE LINK DETECTED~~~~~~~~\n[Multiple correct logins required]"),
     LOGIN_MENU("\n[Create child account: 1]" +
             "\n[Link someone for safer login: 2]\n[Logout: 3]\nEnter: "),
-    ERRORS("You aren't over 18.../You aren't under 18.../Incorrect login(s).../Wrong input...");
+    ERRORS("Username already taken.../Email already taken...\n/You aren't over 18.../You aren't under 18.../Incorrect login(s).../Wrong input...");
 
     private final String text;
     Texts(String sweText) {this.text = sweText;}
